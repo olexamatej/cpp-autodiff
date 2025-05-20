@@ -1,0 +1,40 @@
+#include <iostream>
+#include <string>
+#include <bits/stdc++.h>
+
+class Value
+{
+private:
+    float data;
+    float grad = 0.0f;
+    std::string label;
+    std::vector<std::shared_ptr<Value>> previous;
+    std::function<void()> backward_fn = []{};
+
+
+public:
+    Value(float data, std::string label = "");
+
+    static std::shared_ptr<Value> create(float data, std::string label = "");
+
+    std::shared_ptr<Value> operator_plus(std::shared_ptr<Value> &other);
+    std::shared_ptr<Value> operator_minus(std::shared_ptr<Value> &other);
+
+    void backward(){backward_fn();};
+    void set_operation(std::vector<std::shared_ptr<Value>> previous_values, std::function<void()> backward_function);
+
+    float get_data() const { return data; }
+    float get_grad() const { return grad; }
+    void set_grad(float grad) { this->grad = grad; }
+    std::vector<std::shared_ptr<Value>> get_prev() const { return previous; }
+
+    void print() const
+    {
+        std::cout << "Value(" << data << ", grad=" << grad;
+        if (!label.empty())
+        {
+            std::cout << ", label=" << label;
+        }
+        std::cout << ")" << std::endl;
+    }
+};
