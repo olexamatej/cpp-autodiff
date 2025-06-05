@@ -19,7 +19,15 @@ std::shared_ptr<Value> Value::operator_minus(std::shared_ptr<Value> &other){
     return result;
 }
 
+std::shared_ptr<Value> Value::operator_divide(std::shared_ptr<Value> &other){
+    std::shared_ptr<Value> result = std::make_shared<Value>(this->data / other->data);
+    return result;
+}
 
+std::shared_ptr<Value> Value::operator_multiply(std::shared_ptr<Value> &other){
+    std::shared_ptr<Value> result = std::make_shared<Value>(this->data * other->data);
+    return result;
+}
 
 void Value::set_operation(std::vector<std::shared_ptr<Value>> previous_values, std::function<void()> backward_function){
     previous = previous_values;

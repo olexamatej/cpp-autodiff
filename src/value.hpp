@@ -19,6 +19,8 @@ public:
 
     std::shared_ptr<Value> operator_plus(std::shared_ptr<Value> &other);
     std::shared_ptr<Value> operator_minus(std::shared_ptr<Value> &other);
+    std::shared_ptr<Value> operator_divide(std::shared_ptr<Value> &other);
+    std::shared_ptr<Value> operator_multiply(std::shared_ptr<Value> &other);
 
     void backward(){backward_fn();};
     void set_operation(std::vector<std::shared_ptr<Value>> previous_values, std::function<void()> backward_function);
