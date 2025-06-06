@@ -1,8 +1,9 @@
 #include <iostream>
 #include <string>
 #include <bits/stdc++.h>
+#include <memory>
 
-class Value
+class Value : public std::enable_shared_from_this<Value>
 {
 private:
     float data;
