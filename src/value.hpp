@@ -11,6 +11,7 @@ private:
     std::string label;
     std::vector<std::shared_ptr<Value>> previous;
     std::function<void()> backward_fn = []{};
+    void backward_recursive();
 
 
 public:
@@ -22,8 +23,13 @@ public:
     std::shared_ptr<Value> operator_minus(std::shared_ptr<Value> &other);
     std::shared_ptr<Value> operator_divide(std::shared_ptr<Value> &other);
     std::shared_ptr<Value> operator_multiply(std::shared_ptr<Value> &other);
+    std::shared_ptr<Value> operator_power(std::shared_ptr<Value> &other);  // Fixed: was operator_pow with float
+    std::shared_ptr<Value> exp();
+    std::shared_ptr<Value> log();
+    std::shared_ptr<Value> tanh();
+    std::shared_ptr<Value> relu();
 
-    void backward(){backward_fn();};
+    void backward();
     void set_operation(std::vector<std::shared_ptr<Value>> previous_values, std::function<void()> backward_function);
 
     float get_data() const { return data; }
