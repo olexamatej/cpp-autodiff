@@ -1,43 +1,16 @@
-# gradlexa
+# C++ Autodiff
 
-A simple C++ backpropagation library for neural networks, inspired by tinygrad. This is a learning project to understand how gradients flow through computational graphs.
+A C++17 learning project for scalar reverse-mode automatic differentiation.
+`Value` records arithmetic and elementary functions in a computation graph,
+then propagates gradients with `backward()`.
 
-## What it does
+Build and run the example with GNU Make and g++:
 
-Automatically computses gradients for neural networks by tracking operations and applying the chain rule.
-
-## Example
-
-```cpp
-#include "value.hpp"
-
-// Create values
-auto a = Value::create(2.0, "a");
-auto b = Value::create(3.0, "b");
-
-// Do math operations
-auto c = a->operator_plus(b);      // c = a + b
-auto d = c->operator_multiply(a);  // d = c * a
-
-// Compute gradients automatically
-d->backward();
-
-// See the results
-a->print();  // Shows value and gradient
-b->print();
+```sh
+make run
 ```
 
-## Operations Supported
-
-- Basic math: `+`, `-`, `*`, `/`, `^`
-- Activations: `relu()`, `tanh()`, `exp()`, `log()`
-- Automatic gradients via `backward()`
-
-## Build & Run
-
-```bash
-g++ -std=c++17 src/main.cpp src/value.cpp -o gradlexa
-./gradlexa
-```
-
-Perfect for learning how neural networks compute gradients!
+The demo differentiates `(a + b) * a` at `a = 2` and `b = 3` and prints
+gradients of 7 and 2. The current recursive implementation is intended for
+small examples. Gradients can be incorrect when intermediate nodes are shared
+between branches.

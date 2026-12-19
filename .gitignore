@@ -53,3 +53,5 @@ libs/
 # OS specific files
 .DS_Store
 Thumbs.db
+
+/cpp-autodiff

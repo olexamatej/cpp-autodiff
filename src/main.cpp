@@ -17,10 +17,5 @@ int main() {
     b->print();  
     c->print(); 
     
-    // Print all values again (redundant, can be removed)
-    a->print();
-    b->print();
-    c->print();
-    
     return 0;
 }

@@ -56,3 +56,22 @@ public:
      * Sets operation details for this node
      * @param previous_values Parent nodes
      * @param backward_function
+ The callback for the backward pass.
+     */
+    void set_operation(std::vector<std::shared_ptr<Value>> previous_values, std::function<void()> backward_function);
+
+    float get_data() const { return data; }
+    float get_grad() const { return grad; }
+    void set_grad(float grad) { this->grad = grad; }
+    std::vector<std::shared_ptr<Value>> get_prev() const { return previous; }
+
+    void print() const
+    {
+        std::cout << "Value(" << data << ", grad=" << grad;
+        if (!label.empty())
+        {
+            std::cout << ", label=" << label;
+        }
+        std::cout << ")" << std::endl;
+    }
+};
